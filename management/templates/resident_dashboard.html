@@ -1,0 +1,114 @@
+<!-- Resident Dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Dashboard</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/gated_Community.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            overflow-y: auto;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            overflow-y: auto;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        button {
+            background-color: #ff9800;
+            color: white;
+            font-size: 18px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 250px;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        button:hover {
+            background-color: #e68900;
+            transform: scale(1.1);
+        }
+
+        .event-container {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .event-container ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .event-container li {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .event-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Hello {{name}}, Welcome To GTC Resident Dashboard</h2>
+        <div class="button-container">
+            <button onclick="window.location.href='{% url 'add_visitor' %}'">Add Visitor</button>
+            <button onclick="window.location.href='{% url 'submit_request' %}'">Submit Maintenance Request</button>
+            <button onclick="window.location.href='{% url 'view_events' %}'">View Upcoming Events</button>
+            <button onclick="window.location.href='{% url 'logout' %}'">Logout</button>
+        </div>
+        <div class="event-container">
+            <h2>Upcoming Events</h2>
+            <ul>
+                {% for event in events %}
+                    <li>
+                        <h3>{{ event.title }}</h3>
+                        <p>{{ event.description }}</p>
+                        <p>{{ event.date }} at {{ event.time }}</p>
+                        {% if event.image %}
+                            <img src="{{ event.image.url }}" alt="{{ event.title }}" width="200">
+                        {% endif %}
+                    </li>
+                {% empty %}
+                    <p>No upcoming events.</p>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

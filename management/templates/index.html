@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTC - Home</title>
+    <link rel="stylesheet" href="{% static 'stylesheets/styles.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('{% static "images/homepage.jpg" %}') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .about, .auth {
+            flex: 1;
+            padding: 20px;
+        }
+        .about {
+            text-align: left;
+        }
+        .auth {
+            text-align: right;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .login { background-color: #28a745; color: white; }
+        .register { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="about">
+            <h1>About GTC</h1>
+            <p>Welcome to the Gated Community Management System (GTC). Our platform ensures secure, smart, and efficient management of residential communities. 
+            From visitor tracking to maintenance requests, we offer a seamless digital experience for both residents and administrators.</p>
+        </div>
+        <div class="auth">
+            <h2>Get Started</h2>
+            <a href="./login"><button class="login">Login</button></a>
+            <a href="./register"><button class="register">Register</button></a>
+        </div>
+    </div>
+</body>
+</html>

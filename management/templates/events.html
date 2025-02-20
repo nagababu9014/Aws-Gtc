@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Events</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/gated_Community.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+        .event-container {
+            margin: 20px auto;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+        }
+        .event-image {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 3px 3px 10px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <h2>Upcoming Events</h2>
+    {% for event in events %}
+        <div class="event-container">
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.description }}</p>
+            <p>{{ event.date }} at {{ event.time }}</p>
+            {% if event.image %}
+                <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+            {% else %}
+                <p>No Image Available</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No upcoming events.</p>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!-- Administration Dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Dashboard</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/gated_Community.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            backdrop-filter: blur(5px);
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        button {
+            background-color: #ff9800;
+            color: white;
+            font-size: 18px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 300px;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+        }
+        button:hover {
+            background-color: #e68900;
+            transform: scale(1.1);
+        }
+        .form-container {
+            margin-top: 20px;
+        }
+        input, textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Welcome to the Administration Dashboard</h1>
+        <div class="button-container">
+            <button onclick="location.href='{% url 'view_requests' %}'">View Maintenance Requests</button>
+            <button onclick="location.href='{% url 'visitor_list' %}'">View Visitor List</button>
+            <button onclick="location.href='{% url 'view_emergency_alerts' %}'">View Emergency Alerts</button>
+            <button onclick="location.href='{% url 'view_events' %}'">View Upcoming Events</button>
+            <button onclick="location.href='{% url 'admin:management_event_changelist' %}'">Manage Events</button>
+            <button onclick="location.href='{% url 'add_event' %}'">Add Event</button>
+
+            <button onclick="location.href='{% url 'logout' %}'">Logout</button>
+        </div>
+        <!-- <div class="form-container">
+            <h3>Add New Event</h3>
+            <form action="{% url 'add_event' %}" method="post">
+                {% csrf_token %}
+                <input type="text" name="title" placeholder="Event Title" required><br>
+                <textarea name="description" placeholder="Event Description" required></textarea><br>
+                <input type="date" name="date" required><br>
+                <button type="submit">Post Event</button>
+            </form>
+        </div> -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Maintenance Requests</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/gated_Community.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: #222; /* Darker text for better contrast */
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            backdrop-filter: blur(5px);
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #111; /* Darker heading */
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        }
+        table {
+            width: 80%;
+            background: rgba(255, 255, 255, 0.9); /* Light background for clarity */
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.5);
+            text-align: left;
+            color: #222; /* Dark text for better readability */
+        }
+        th {
+            background: rgba(0, 0, 0, 0.8);
+            color: white; /* White text for contrast */
+        }
+        tr:nth-child(even) {
+            background: rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Maintenance Requests</h2>
+        <table>
+            <tr>
+                <th>Resident Name</th>
+                <th>Flat Number</th>
+                <th>Issue</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+            {% for request in requests %}
+            <tr>
+                <td>{{ request.resident_name }}</td>
+                <td>{{ request.flat_number }}</td>
+                <td>{{ request.issue_description }}</td>
+                <td>{{ request.request_date }}</td>
+                <td>{{ request.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align:center; color: red;">No maintenance requests available.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

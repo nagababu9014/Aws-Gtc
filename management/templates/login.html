@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    {% load static %}
+    <style>
+        body {
+            background-color: #F5DEB3; /* Light Biscuit */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            width: 100%;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 20px;
+            background-color: #8B4513; /* Dark Brown */
+            color: white;
+        }
+        .container {
+            display: flex;
+            width: 80%;
+            margin-top: 30px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo img {
+            width: 500px;
+            height: 500px;
+            border-radius: 10px;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: block;
+        }
+        button {
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #6A2C0F;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+        .register-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .register-link a {
+            color: #8B4513;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        Welcome to GTC Website. Please login to access the website.
+    </div>
+
+    <div class="container">
+        <!-- Image on the left -->
+        <div class="logo">
+            <img src="{% static 'images/gated_Community.jpg' %}" alt="Gated Community">
+        </div>
+
+        <!-- Login form on the right -->
+        <div class="login-box">
+            <h2>Login</h2>
+            <form method="post">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+                <button type="submit">Login</button>
+            </form>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Signup link for new users -->
+            <p class="register-link">
+                New user? <a href="{% url 'register' %}">Sign up here</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+
