@@ -20,19 +20,36 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 20px;
             backdrop-filter: blur(5px);
         }
         h2 {
             font-size: 28px;
             font-weight: bold;
             text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
         }
         form {
             background: rgba(255, 255, 255, 0.2);
             padding: 20px;
             border-radius: 10px;
             box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+        }
+        form p {
+            text-align: left;
+            color: #fff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 15px;
         }
         button {
             background-color: #ff0000;
@@ -44,11 +61,25 @@
             border-radius: 10px;
             cursor: pointer;
             transition: 0.3s;
-            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+            width: 100%;
         }
         button:hover {
             background-color: #cc0000;
-            transform: scale(1.1);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 22px;
+            }
+            button {
+                padding: 12px;
+                font-size: 16px;
+            }
+            form {
+                padding: 15px;
+            }
         }
     </style>
 </head>

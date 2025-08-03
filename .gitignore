@@ -1,0 +1,8 @@
+venv/
+*.pyc
+__pycache__/
+*.sock
+*.sql
+nohup.out
+media/
+staticfiles/

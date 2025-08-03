@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
-from .models import Visitor
-from .forms import VisitorForm
+from .models import Visitor,BookedVehicle,Celebration
+from .forms import VisitorForm,BookedVehicleForm,CelebrationForm
 from django.shortcuts import render, redirect
-
+from .models import UserProfile
 import random
 from django.shortcuts import render, redirect
 from django.core.mail import send_mail
@@ -18,16 +18,19 @@ environ.Env.read_env()
 def generate_otp():
     return str(random.randint(100000, 999999))  # 6-digit OTP
 
+@login_required
 def add_visitor(request):
     if request.method == 'POST':
         form = VisitorForm(request.POST)
         if form.is_valid():
             visitor = form.save(commit=False)  # Save but don't commit yet
-            
             otp = generate_otp()  # Generate OTP
-            visitor.otp = otp  # Assuming you added an `otp` field in the model
-            
-            visitor.save()  # Save visitor with OTP
+            visitor.otp = otp
+
+            user_profile = UserProfile.objects.get(user=request.user)
+            visitor.flat_number = user_profile.flat_number
+
+            visitor.save()
 
             # Send OTP to visitor and admin
             subject = "Visitor OTP for Entry"
@@ -41,7 +44,7 @@ def add_visitor(request):
                 fail_silently=False,
             )
 
-            return redirect('add_visitor')  # Redirect after submission
+            return redirect('resident_dashboard')  # Redirect after submission
 
     else:
         form = VisitorForm()
@@ -77,7 +80,7 @@ def submit_request(request):
         form = MaintenanceRequestForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('submit_request')  # Redirects to confirmation page
+            return redirect('resident_dashboard')  # Redirects to confirmation page
     else:
         form = MaintenanceRequestForm()
     return render(request, 'submit_request.html', {'form': form})
@@ -132,7 +135,7 @@ def submit_emergency_alert(request):
         form = EmergencyAlertForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('view_emergency_alerts')
+            return redirect('resident_dashboard')
     else:
         form = EmergencyAlertForm()
     return render(request, 'submit_emergency_alert.html', {'form': form})
@@ -156,35 +159,55 @@ from .models import UserProfile  # Import UserProfile model
 
 def user_register(request):
     if request.method == "POST":
-        username = request.POST["username"]
-        password = request.POST["password"]
-        full_name = request.POST["full_name"]
-        email = request.POST["email"]
-        phone_number = request.POST["phone_number"]
-        flat_number = request.POST["flat_number"]
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "").strip()
+        full_name = request.POST.get("full_name", "").strip()
+        email = request.POST.get("email", "").strip()
+        phone_number = request.POST.get("phone_number", "").strip()
+        flat_number = request.POST.get("flat_number", "").strip()
 
-        # Check if username already exists
+        # Validate required fields
+        if not username or not password or not email:
+            messages.error(request, "Username, Password, and a valid Email are required.")
+            return redirect("register")
+
+        # Check if username or email already exists
         if User.objects.filter(username=username).exists():
-            messages.error(request, "User already exists. Please log in.")
+            messages.error(request, "Username already exists. Please log in.")
+            return redirect("login")
+        if User.objects.filter(email=email).exists():
+            messages.error(request, "Email already registered. Please use a different email.")
+            return redirect("register")
+
+        try:
+            # Create user
+            user = User.objects.create(
+                username=username, 
+                email=email, 
+                password=make_password(password)
+            )
+
+            # Create user profile
+            UserProfile.objects.create(
+                user=user, 
+                full_name=full_name or "N/A",  # Default value if empty
+                email=email,  # Pass email explicitly to avoid empty entry
+                phone_number=phone_number or "N/A", 
+                flat_number=flat_number or "N/A"
+            )
+
+            # Add user to "Residents" group
+            group, created = Group.objects.get_or_create(name="Residents")
+            user.groups.add(group)
+
+            messages.success(request, "Registration successful. Please log in.")
             return redirect("login")
 
-        # Create user
-        user = User.objects.create(username=username, email=email, password=make_password(password))
-
-        # Create user profile with additional details
-        UserProfile.objects.create(user=user, full_name=full_name, phone_number=phone_number, flat_number=flat_number)
-
-        # Add user to "Residents" group
-        group, created = Group.objects.get_or_create(name="Residents")
-        user.groups.add(group)
-
-        messages.success(request, "Registration successful. Please log in.")
-        return redirect("login")
+        except Exception as e:
+            messages.error(request, f"An error occurred: {e}")
+            return redirect("register")
 
     return render(request, "register.html")
-
-
-
 
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
@@ -278,7 +301,40 @@ def add_event(request):
 def homepage(request):
     return render(request,"index.html")
 
+# ---------------- Book Vehicle Entry ----------------
+def book_vehicle_entry(request):
+    if request.method == "POST":
+        form = BookedVehicleForm(request.POST)
+        if form.is_valid():
+            booked_vehicle = form.save(commit=False)
+            booked_vehicle.resident = request.user
+            booked_vehicle.save()
+            messages.success(request, "Your vehicle information has been submitted to security.")
+            return redirect('resident_dashboard')
+    else:
+        form = BookedVehicleForm()
+    return render(request, 'book_vehicle_entry.html', {'form': form})
 
+def view_vehicle_entries(request):
+    vehicle_entries = BookedVehicle.objects.all().order_by('-submitted_at')
+    return render(request, 'view_booked_vehicles.html', {'vehicle_entries': vehicle_entries})
+
+# ---------------- Celebrations ----------------
+def add_celebration(request):
+    if request.method == "POST":
+        form = CelebrationForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Celebration shared successfully!")
+            return redirect('resident_dashboard')
+    else:
+        form = CelebrationForm()
+    return render(request, 'add_celebration.html', {'form': form})
+
+@login_required
+def view_celebrations(request):
+    celebrations = Celebration.objects.all().order_by('-event_date')
+    return render(request, 'view_celebrations.html', {'celebrations': celebrations})
 
 
 

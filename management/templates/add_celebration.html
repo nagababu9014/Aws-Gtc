@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Celebration</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/gated_Community.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #111;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.5);
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: 600;
+            color: #222;
+            text-align: left;
+        }
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(0,0,0,0.3);
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            resize: vertical;
+            color: #222;
+        }
+        textarea {
+            min-height: 80px;
+        }
+        button {
+            margin-top: 25px;
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #e68900;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add Celebration</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="resident_name">Resident Name:</label>
+            <input type="text" id="resident_name" name="resident_name" required>
+
+            <label for="flat_number">Flat Number:</label>
+            <input type="text" id="flat_number" name="flat_number" required>
+
+            <label for="event_type">Event Type:</label>
+            <input type="text" id="event_type" name="event_type" required>
+
+            <label for="event_date">Event Date:</label>
+            <input type="date" id="event_date" name="event_date" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message"></textarea>
+
+            <label for="image">Upload Image:</label>
+            <input type="file" id="image" name="image">
+
+            <button type="submit">Submit</button>
+        </form>
+         <a href="{% url 'resident_dashboard' %}" class="dashboard-btn">Go to Resident Dashboard</a>
+    </div>
+</body>
+</html>

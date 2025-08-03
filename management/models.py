@@ -3,23 +3,19 @@ from django.db import models  # Do NOT import Visitor anywhere here
 import random
 from django.core.mail import send_mail
 from django.db import models
-
+from django.utils import timezone
 
 import environ
 
 env = environ.Env()
 environ.Env.read_env()
-
 class Visitor(models.Model):
-    resident_name = models.CharField(max_length=100)
     visitor_name = models.CharField(max_length=100)
     contact_number = models.CharField(max_length=15)
-    email = models.EmailField(max_length=100, null=True, blank=True)
-    flat_number = models.CharField(max_length=10, null=True, blank=True)
-    purpose = models.TextField()
-    entry_time = models.DateTimeField(auto_now_add=True)
-    otp = models.CharField(max_length=6, blank=True, null=True)  # Store OTP
-
+    entry_time = models.DateTimeField(default=timezone.now)
+    email = models.EmailField(max_length=100)
+    otp = models.CharField(max_length=6)
+    flat_number = models.CharField(max_length=10)
     def save(self, *args, **kwargs):
         if not self.otp:  
             self.otp = str(random.randint(100000, 999999))  # Generate OTP
@@ -77,7 +73,7 @@ from django.contrib.auth.models import User
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     full_name = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True, blank=False, null=False)
     phone_number = models.CharField(max_length=15, unique=True)
     flat_number = models.CharField(max_length=10)
 
@@ -96,3 +92,37 @@ class Event(models.Model):
         return self.title
 
 
+class BookedVehicle(models.Model):
+    resident = models.ForeignKey(User, on_delete=models.CASCADE)
+    flat_number = models.CharField(max_length=100)
+    driver_name = models.CharField(max_length=100)
+    vehicle_number = models.CharField(max_length=50)
+    vehicle_type = models.CharField(max_length=20, choices=[('Car', 'Car'), ('Bike', 'Bike'), ('Auto', 'Auto')])
+    arrival_time = models.DateTimeField(null=True, blank=True)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+from django.shortcuts import render
+
+def view_vehicle_entries(request):
+    vehicle_entries = BookedVehicle.objects.all().order_by('-submitted_at')
+    context = {'vehicle_entries': vehicle_entries}
+    return render(request, 'management/view_booked_vehicles.html', context)
+
+
+class Celebration(models.Model):
+    CELEBRATION_TYPES = [
+        ('Birthday', 'Birthday'),
+        ('Anniversary', 'Anniversary'),
+        ('Other', 'Other'),
+    ]
+
+    resident_name = models.CharField(max_length=100)
+    flat_number = models.CharField(max_length=10)
+    event_type = models.CharField(max_length=20, choices=CELEBRATION_TYPES)
+    event_date = models.DateField()
+    message = models.TextField(blank=True, null=True)
+    image = models.ImageField(upload_to='celebrations/', blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.resident_name} - {self.event_type} on {self.event_date}"

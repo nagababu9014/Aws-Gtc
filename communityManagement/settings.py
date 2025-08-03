@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "management",
+    "pwa",
 ]
 
 MIDDLEWARE = [
@@ -159,16 +160,12 @@ EMAIL_HOST_USER = env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL")
 ADMIN_EMAIL = env("ADMIN_EMAIL")  # Admin Email
-
-
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'communityManagement', 'static')]
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / "communityManagement/static"]
-
 
 import os
-
 MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 import os
@@ -176,3 +173,33 @@ STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
 
 
+ALLOWED_HOSTS = ['*']
+
+
+PWA_APP_NAME = 'Gated Community System'
+PWA_APP_SHORT_NAME = 'CommunityApp'
+PWA_APP_DESCRIPTION = "A Gated Community Visitor Management and Events System"
+PWA_APP_THEME_COLOR = '#0A0A0A'
+PWA_APP_BACKGROUND_COLOR = '#FFFFFF'
+PWA_APP_DISPLAY = 'standalone'
+PWA_APP_SCOPE = '/'
+PWA_APP_START_URL = '/'
+PWA_APP_ORIENTATION = 'portrait'
+PWA_APP_STATUS_BAR_COLOR = 'default'
+PWA_APP_ICONS = [
+    {
+        'src': '/static/icons/icon-192x192.png',
+        'sizes': '192x192'
+    },
+    {
+        'src': '/static/icons/icon-512x512.png',
+        'sizes': '512x512'
+    }
+]
+PWA_APP_SPLASH_SCREEN = [
+    {
+        'src': '/static/icons/splash-512x512.png',
+        'media': '(device-width: 512px) and (device-height: 512px)'
+    }
+]
+PWA_SERVICE_WORKER_PATH = os.path.join(BASE_DIR, 'communityManagement', 'static', 'js', 'serviceworker.js')

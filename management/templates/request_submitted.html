@@ -21,31 +21,52 @@
             align-items: center;
             justify-content: center;
             height: 100vh;
+            padding: 20px;
             backdrop-filter: blur(5px);
         }
         h2 {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
             text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
         }
         .button-container {
-            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         a {
             text-decoration: none;
             background-color: #ff9800;
             color: white;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
-            padding: 15px 30px;
+            padding: 12px 25px;
             border-radius: 10px;
-            display: inline-block;
             transition: 0.3s;
             box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
         }
         a:hover {
             background-color: #e68900;
-            transform: scale(1.1);
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 20px;
+            }
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            a {
+                width: 80%;
+                font-size: 14px;
+                padding: 10px 0;
+            }
         }
     </style>
 </head>
@@ -54,8 +75,8 @@
         <h2>Your maintenance request has been submitted successfully.</h2>
         <div class="button-container">
             <a href="{% url 'add_request' %}">Submit Another Request</a>
+            <a href="{% url 'resident_dashboard' %}">Go to Dashboard</a>
         </div>
     </div>
 </body>
 </html>
-

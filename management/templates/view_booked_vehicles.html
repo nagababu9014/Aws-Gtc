@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>View Vehicle Entries</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/gated_Community.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #111;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.5);
+            margin-bottom: 30px;
+        }
+        .vehicle-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .vehicle-details p {
+            margin: 6px 0;
+            color: #222;
+        }
+        .no-entries {
+            color: red;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Booked Vehicle Entries</h2>
+        {% if vehicle_entries %}
+            {% for entry in vehicle_entries %}
+                <div class="vehicle-card">
+                    <div class="vehicle-details">
+                        <p><strong>Resident:</strong> {{ entry.resident.username }}</p>
+                        <p><strong>Flat Number:</strong> {{ entry.flat_number }}</p>
+                        <p><strong>Driver Name:</strong> {{ entry.driver_name }}</p>
+                        <p><strong>Vehicle Number:</strong> {{ entry.vehicle_number }}</p>
+                        <p><strong>Vehicle Type:</strong> {{ entry.vehicle_type }}</p>
+                        <p><strong>Expected Entry Time:</strong>
+                            {% if entry.arrival_time %}
+                                {{ entry.arrival_time|date:"Y-m-d H:i" }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </p>
+                        <p><strong>Submitted At:</strong> {{ entry.submitted_at|date:"Y-m-d H:i" }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-entries">No vehicle entries found.</p>
+        {% endif %}
+         <a href="{% url 'admin_dashboard' %}" class="dashboard-btn">Go to Admin Dashboard</a>
+    </div>
+</body>
+</html>

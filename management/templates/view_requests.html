@@ -13,7 +13,7 @@
             margin: 0;
             padding: 0;
             text-align: center;
-            color: #222; /* Darker text for better contrast */
+            color: #222;
         }
         .container {
             display: flex;
@@ -21,17 +21,20 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
+            padding: 20px;
             backdrop-filter: blur(5px);
         }
         h2 {
             font-size: 28px;
             font-weight: bold;
-            color: #111; /* Darker heading */
+            color: #111;
             text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
         }
         table {
-            width: 80%;
-            background: rgba(255, 255, 255, 0.9); /* Light background for clarity */
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
             border-collapse: collapse;
             border-radius: 10px;
             overflow: hidden;
@@ -39,16 +42,46 @@
         }
         th, td {
             padding: 10px;
-            border: 1px solid rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.4);
             text-align: left;
-            color: #222; /* Dark text for better readability */
+            color: #222;
         }
         th {
             background: rgba(0, 0, 0, 0.8);
-            color: white; /* White text for contrast */
+            color: white;
         }
         tr:nth-child(even) {
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 700px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                display: none;
+            }
+            tr {
+                margin-bottom: 15px;
+                background: rgba(255, 255, 255, 0.95);
+                padding: 10px;
+                border-radius: 8px;
+                box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            }
+            td {
+                padding: 8px;
+                text-align: right;
+                position: relative;
+            }
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                font-weight: bold;
+                text-align: left;
+                color: #000;
+            }
         }
     </style>
 </head>
@@ -56,26 +89,30 @@
     <div class="container">
         <h2>Maintenance Requests</h2>
         <table>
-            <tr>
-                <th>Resident Name</th>
-                <th>Flat Number</th>
-                <th>Issue</th>
-                <th>Date</th>
-                <th>Status</th>
-            </tr>
-            {% for request in requests %}
-            <tr>
-                <td>{{ request.resident_name }}</td>
-                <td>{{ request.flat_number }}</td>
-                <td>{{ request.issue_description }}</td>
-                <td>{{ request.request_date }}</td>
-                <td>{{ request.status }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="5" style="text-align:center; color: red;">No maintenance requests available.</td>
-            </tr>
-            {% endfor %}
+            <thead>
+                <tr>
+                    <th>Resident Name</th>
+                    <th>Flat Number</th>
+                    <th>Issue</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in requests %}
+                <tr>
+                    <td data-label="Resident Name">{{ request.resident_name }}</td>
+                    <td data-label="Flat Number">{{ request.flat_number }}</td>
+                    <td data-label="Issue">{{ request.issue_description }}</td>
+                    <td data-label="Date">{{ request.request_date }}</td>
+                    <td data-label="Status">{{ request.status }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align:center; color: red;">No maintenance requests available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
         </table>
     </div>
 </body>

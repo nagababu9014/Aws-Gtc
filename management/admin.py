@@ -1,10 +1,9 @@
 from django.contrib import admin
 from .models import Visitor  # Ensure correct import
-
 @admin.register(Visitor)
 class VisitorAdmin(admin.ModelAdmin):
-    list_display = ('resident_name', 'visitor_name', 'contact_number', 'purpose', 'entry_time')  # Use correct fields
-    search_fields = ('resident_name', 'visitor_name', 'contact_number')
+    list_display = ('visitor_name', 'contact_number', 'email', 'entry_time', 'otp')
+    search_fields = ('visitor_name', 'contact_number', 'email')
     list_filter = ('entry_time',)
 from .models import MaintenanceRequest
 

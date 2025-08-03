@@ -13,8 +13,6 @@
             font-family: Arial, sans-serif;
             text-align: center;
             color: white;
-            overflow-y: auto;
-            height: 100vh;
             margin: 0;
         }
 
@@ -26,13 +24,18 @@
             min-height: 100vh;
             padding: 20px;
             backdrop-filter: blur(5px);
-            overflow-y: auto;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
         }
 
         .button-container {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 15px;
+            margin-bottom: 30px;
         }
 
         button {
@@ -50,13 +53,13 @@
 
         button:hover {
             background-color: #e68900;
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
 
         .event-container {
             margin-top: 20px;
             background: rgba(0, 0, 0, 0.7);
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             width: 80%;
             max-height: 50vh;
@@ -81,6 +84,25 @@
             border-radius: 5px;
             margin-top: 10px;
         }
+
+        /* Responsive Styles */
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 20px;
+            }
+            button {
+                width: 80%;
+                font-size: 16px;
+                padding: 12px;
+            }
+            .event-container {
+                width: 95%;
+                max-height: 60vh;
+            }
+            .event-container li {
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -90,7 +112,11 @@
             <button onclick="window.location.href='{% url 'add_visitor' %}'">Add Visitor</button>
             <button onclick="window.location.href='{% url 'submit_request' %}'">Submit Maintenance Request</button>
             <button onclick="window.location.href='{% url 'view_events' %}'">View Upcoming Events</button>
+	    <button onclick="window.location.href='{% url 'book_vehicle_entry' %}'">Book Vehicle Entry</button>
+            <button onclick="window.location.href='{% url 'add_celebration' %}'">Add Celebration</button>
+            <button onclick="window.location.href='{% url 'view_celebrations' %}'">View Celebrations</button>
             <button onclick="window.location.href='{% url 'logout' %}'">Logout</button>
+	    
         </div>
         <div class="event-container">
             <h2>Upcoming Events</h2>
@@ -101,7 +127,7 @@
                         <p>{{ event.description }}</p>
                         <p>{{ event.date }} at {{ event.time }}</p>
                         {% if event.image %}
-                            <img src="{{ event.image.url }}" alt="{{ event.title }}" width="200">
+                            <img src="{{ event.image.url }}" alt="{{ event.title }}">
                         {% endif %}
                     </li>
                 {% empty %}

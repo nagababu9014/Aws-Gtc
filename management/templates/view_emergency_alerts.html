@@ -13,7 +13,7 @@
             margin: 0;
             padding: 0;
             text-align: center;
-            color: #222; /* Darker text for better contrast */
+            color: #222;
         }
         .container {
             display: flex;
@@ -21,30 +21,47 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
+            padding: 20px;
             backdrop-filter: blur(5px);
         }
         h2 {
             font-size: 28px;
             font-weight: bold;
-            color: #111; /* Darker heading */
+            color: #111;
             text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
         }
         ul {
-            background: rgba(255, 255, 255, 0.9); /* Light background for contrast */
+            background: rgba(255, 255, 255, 0.95);
             padding: 20px;
             border-radius: 10px;
             box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
             list-style: none;
-            width: 50%;
+            width: 100%;
+            max-width: 500px;
         }
         li {
             font-size: 18px;
             padding: 10px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.3);
-            color: #222; /* Dark text for readability */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+            color: #222;
+            text-align: left;
         }
         strong {
-            color: #d9534f; /* Dark red for emphasis */
+            color: #d9534f;
+        }
+
+        /* Mobile responsive styles */
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 22px;
+            }
+            ul {
+                padding: 15px;
+            }
+            li {
+                font-size: 16px;
+            }
         }
     </style>
 </head>
@@ -53,7 +70,7 @@
         <h2>Emergency Alerts</h2>
         <ul>
             {% for alert in alerts %}
-                <li><strong>{{ alert.resident_name }}</strong>: {{ alert.alert_message }} ({{ alert.timestamp }})</li>
+                <li><strong>{{ alert.resident_name }}</strong>: {{ alert.alert_message }} <br><small>({{ alert.timestamp }})</small></li>
             {% empty %}
                 <li style="color: red;">No emergency alerts at the moment.</li>
             {% endfor %}

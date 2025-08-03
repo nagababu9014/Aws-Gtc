@@ -18,35 +18,37 @@
         .header {
             width: 100%;
             text-align: center;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
-            padding: 20px;
-            background-color: #8B4513; /* Dark Brown */
+            padding: 15px;
+            background-color: #8B4513;
             color: white;
         }
         .container {
             display: flex;
-            width: 80%;
-            margin-top: 30px;
-            justify-content: space-between;
+            flex-direction: column;
+            width: 90%;
+            max-width: 500px;
+            margin: 20px auto;
             align-items: center;
         }
         .logo img {
-            width: 500px;
-            height: 500px;
+            width: 100%;
+            max-width: 400px;
             border-radius: 10px;
+            margin-bottom: 20px;
         }
         .login-box {
             background: white;
-            padding: 40px;
+            padding: 20px;
             border-radius: 10px;
             box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-            width: 400px;
+            width: 100%;
             text-align: center;
         }
         input {
             width: 90%;
-            padding: 10px;
+            padding: 12px;
             margin: 10px 0;
             border: 1px solid #ccc;
             border-radius: 5px;
@@ -56,10 +58,11 @@
             background-color: #8B4513;
             color: white;
             border: none;
-            padding: 10px;
+            padding: 12px;
             cursor: pointer;
             border-radius: 5px;
             width: 100%;
+            margin-top: 10px;
         }
         button:hover {
             background-color: #6A2C0F;
@@ -67,6 +70,7 @@
         .error {
             color: red;
             margin-top: 10px;
+            font-size: 14px;
         }
         .register-link {
             margin-top: 15px;
@@ -80,6 +84,20 @@
         .register-link a:hover {
             text-decoration: underline;
         }
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+                justify-content: space-between;
+                max-width: 900px;
+            }
+            .logo {
+                flex: 1;
+                margin-right: 20px;
+            }
+            .login-box {
+                flex: 1;
+            }
+        }
     </style>
 </head>
 <body>
@@ -88,12 +106,9 @@
     </div>
 
     <div class="container">
-        <!-- Image on the left -->
         <div class="logo">
             <img src="{% static 'images/gated_Community.jpg' %}" alt="Gated Community">
         </div>
-
-        <!-- Login form on the right -->
         <div class="login-box">
             <h2>Login</h2>
             <form method="post">
@@ -103,14 +118,11 @@
                 <input type="hidden" name="next" value="{{ request.GET.next }}">
                 <button type="submit">Login</button>
             </form>
-            
             {% if messages %}
                 {% for message in messages %}
                     <p class="error">{{ message }}</p>
                 {% endfor %}
             {% endif %}
-
-            <!-- Signup link for new users -->
             <p class="register-link">
                 New user? <a href="{% url 'register' %}">Sign up here</a>
             </p>

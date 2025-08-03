@@ -7,7 +7,7 @@
     {% load static %}
     <style>
         body {
-            background-color: #F5DEB3; /* Light Biscuit */
+            background-color: #F5DEB3;
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
@@ -18,35 +18,37 @@
         .header {
             width: 100%;
             text-align: center;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
-            padding: 20px;
-            background-color: #8B4513; /* Dark Brown */
+            padding: 15px;
+            background-color: #8B4513;
             color: white;
         }
         .container {
             display: flex;
-            width: 80%;
-            margin-top: 30px;
-            justify-content: space-between;
+            flex-direction: column;
+            width: 90%;
+            max-width: 500px;
+            margin: 20px auto;
             align-items: center;
         }
         .logo img {
-            width: 500px;
-            height: 500px;
+            width: 100%;
+            max-width: 400px;
             border-radius: 10px;
+            margin-bottom: 20px;
         }
         .register-box {
             background: white;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-            width: 350px;
+            width: 100%;
             text-align: center;
         }
         input {
             width: 90%;
-            padding: 10px;
+            padding: 12px;
             margin: 10px 0;
             border: 1px solid #ccc;
             border-radius: 5px;
@@ -56,10 +58,11 @@
             background-color: #8B4513;
             color: white;
             border: none;
-            padding: 10px;
+            padding: 12px;
             cursor: pointer;
             border-radius: 5px;
             width: 100%;
+            margin-top: 10px;
         }
         button:hover {
             background-color: #6A2C0F;
@@ -67,6 +70,21 @@
         .error {
             color: red;
             margin-top: 10px;
+            font-size: 14px;
+        }
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+                justify-content: space-between;
+                max-width: 900px;
+            }
+            .logo {
+                flex: 1;
+                margin-right: 20px;
+            }
+            .register-box {
+                flex: 1;
+            }
         }
     </style>
 </head>
@@ -76,12 +94,10 @@
     </div>
 
     <div class="container">
-        <!-- Image on the left -->
         <div class="logo">
             <img src="{% static 'images/gated_Community.jpg' %}" alt="Gated Community">
         </div>
 
-        <!-- Registration form on the right -->
         <div class="register-box">
             <h2>Register</h2>
             <form method="POST">

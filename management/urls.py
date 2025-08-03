@@ -4,12 +4,13 @@ from . import views
 from .views import (
     add_visitor, visitor_list, submit_request, view_requests, request_submitted,
     resident_dashboard, admin_dashboard, submit_emergency_alert, view_emergency_alerts,
-    user_login, user_register, user_logout, admin_choice, trigger_emergency_alert, view_events, add_event
-)
+    user_login, user_register, user_logout, admin_choice, trigger_emergency_alert, view_events, add_event,
+    book_vehicle_entry,add_celebration, view_celebrations, view_vehicle_entries)
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import reverse_lazy
-
+from django.views.static import serve
+from django.conf import settings
 urlpatterns = [
     path('add-visitor/', add_visitor, name='add_visitor'),
     path('security/visitor-list/', visitor_list, name='visitor_list'),
@@ -35,6 +36,12 @@ urlpatterns = [
 
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='auth_login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='auth_login'), name='auth_logout'),
+    path('serviceworker.js', serve, {'path': 'js/serviceworker.js', 'document_root': settings.STATICFILES_DIRS[0]}),
+    path('manifest.json', serve, {'path': 'manifest.json', 'document_root': settings.STATICFILES_DIRS[0]}),
+    path('add_celebration/', add_celebration, name='add_celebration'),
+    path('view_celebrations/', view_celebrations, name='view_celebrations'),
+    path('book-vehicle-entry/', views.book_vehicle_entry, name='book_vehicle_entry'),
+    path('view-vehicle-entries/', views.view_vehicle_entries, name='view_vehicle_entries'),
 ]
 
 if settings.DEBUG:
